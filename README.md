@@ -10,6 +10,15 @@ También me puedes encontrar en Twitter/X como [@aitormedrano](https://twitter.c
 
 ## Materiales y recursos
 
+### Curso 26/27
+
+* Apuntes de [Big Data (y algo de IA)](https://aitor-medrano.github.io/iabd/) para el curso de *Especialización en Inteligencia Artificial y Big Data* (5ª edición). Este curso, con ayuda de Claude, estoy rehaciendo muchos materiales relativos a:
+    * Stack *Docker* para todo el curso: <https://github.com/aitor-medrano/iabd-docker-stack>
+    * Ingeniería de datos: [Ciclo de vida del dato](https://aitor-medrano.github.io/iabd/de/ciclo.html), [SQL analítico con DuckDB](https://aitor-medrano.github.io/iabd/de/sql-analitico.html), [Modelado dimensional](https://aitor-medrano.github.io/iabd/de/modelado-dimensional.html), [Extracción y carga con DLT](https://aitor-medrano.github.io/iabd/de/dlt.html), [Transformación con DBT](https://aitor-medrano.github.io/iabd/de/dbt.html), [Orquestación con Airflow](https://aitor-medrano.github.io/iabd/de/airflow.html), [Lakehouse con Iceberg](https://aitor-medrano.github.io/iabd/de/lakehouse-iceberg.html)
+    * Spark: [Medallion con Spark e Iceberg](https://aitor-medrano.github.io/iabd/spark/medallion.html)
+* Apuntes de [Bases de Datos](https://aitor-medrano.github.io/bd/) de 1º del CFGS de *Desarrollo de Aplicaciones Multiplataforma* (DAM). Este curso he añadido materiales relativos a:
+    * [Juegos para practicar SQL](https://aitor-medrano.github.io/bd/juegos-sql/index.html)
+
 ### Curso 25/26
 
 * Apuntes de [Big Data (y algo de IA)](https://aitor-medrano.github.io/iabd/) para el curso de *Especialización en Inteligencia Artificial y Big Data* (5ª edición). Este curso he añadido materiales relativos a:
