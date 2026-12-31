@@ -9,6 +9,14 @@
 <meta property="og:description" content="La huella de un docente de informática">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aitor-medrano.github.io/">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://aitor-medrano.github.io/social-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Diagrama entidad-relación: Aitor Medrano imparte IA y Big Data, impulsa el proyecto Lara y escribe un blog">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@aitormedrano">
 <meta name="theme-color" content="#cfe5f3">
 <link rel="canonical" href="https://aitor-medrano.github.io/">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -82,7 +90,13 @@ td li:not(:last-child)::after { content: ', '; }
 .rejilla a { font-weight: 600; }
 .rejilla span { white-space: nowrap; }
 .rejilla span::before { content: ', '; }
-.pie { margin: 64px 0 0; }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--tinta); color: var(--fondo); }
+.pie > div { max-width: 1280px; margin: 0 auto; padding: 26px clamp(16px, 5vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+.pie time { white-space: nowrap; }
+.pie a:hover { color: var(--rombo); }
+.pie a:focus-visible { outline-color: var(--rombo); }
 
 /* ---------- Tableta y móvil: diagrama en vertical ---------- */
 @media (max-width: 999px) {
@@ -134,7 +148,7 @@ td li:not(:last-child)::after { content: ', '; }
   .rejilla li + li { margin-top: 12px; }
   .rejilla span { display: block; }
   .rejilla span::before { content: none; }
-  .pie { margin-top: 44px; }
+  .pie > div { padding: 22px 16px; font-size: 16px; }
 }
 </style>
 <!-- Tipografía Jost incluida en la propia página (licencia SIL Open Font License) -->
@@ -248,7 +262,7 @@ td li:not(:last-child)::after { content: ', '; }
   <div class="entidad media" style="--x:468; --y:530; --mx:168; --my:848"><b>Proyecto</b></div>
   <div class="jerarquia" style="--x:501; --y:650; --mx:220; --my:936">es un</div>
   <a class="entidad hija" style="--x:600; --y:752; --mx:28; --my:1006" href="https://piafplara.es/"><b>Lara</b><small>innovación <span class="ancho">aplicada </span>en FP</small></a>
-  <a class="entidad hija" style="--x:600; --y:854; --mx:206; --my:1006" href="https://otitia.es/"><b>OTITIA</b><small>proyectos de IoT en FP</small></a>
+  <a class="entidad hija" style="--x:600; --y:854; --mx:206; --my:1006" href="https://otitia.es/"><b>OT·IT·IA</b><small>proyectos de IoT en FP</small></a>
 
   <!-- Formación extra. Para enlazar una caja, cambia su <div> por <a href="..."> -->
   <div class="relacion" style="--x:772; --y:370; --mx:26; --my:1102">ofrece</div>
@@ -369,9 +383,27 @@ td li:not(:last-child)::after { content: ', '; }
   </ul>
 </section>
 </div>
-<p class="pie">También en X como <a href="https://twitter.com/aitormedrano">@aitormedrano</a>.</p>
 </div>
 </div>
+
+<footer class="pie">
+<div>
+<span>Última modificación: <time id="fecha" datetime="2026-12-31">31 de diciembre de 2026</time></span>
+<span>También en X como <a href="https://twitter.com/aitormedrano">@aitormedrano</a></span>
+</div>
+</footer>
+
+<script>
+// Pone la fecha en que se publicó la página. Si el servidor no la da, se queda la escrita arriba.
+{
+  const f = new Date(document.lastModified);
+  if (Date.now() - f > 60000) {
+    const t = document.getElementById('fecha');
+    t.textContent = f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+    t.dateTime = f.toLocaleDateString('sv-SE');
+  }
+}
+</script>
 
 </body>
 </html>
