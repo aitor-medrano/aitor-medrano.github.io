@@ -18,7 +18,7 @@ También me puedes encontrar en Twitter/X como [@aitormedrano](https://twitter.c
     * Spark: [Medallion con Spark e Iceberg](https://aitor-medrano.github.io/iabd/spark/medallion.html)
 * Apuntes de [Bases de Datos](https://aitor-medrano.github.io/bd/) de 1º del CFGS de *Desarrollo de Aplicaciones Multiplataforma* (DAM). Este curso he añadido materiales relativos a:
     * [Juegos para practicar SQL](https://aitor-medrano.github.io/bd/juegos-sql/index.html)
-* Ponencia titulada ["Una mirada actualizada al CES de IA y Big Data de cara a 2027"](_iabd/CES_IABD_2027.pdf) en el marco de la I Jornada de Buenas prácticas para el profesorado del CES de IABD"
+* Ponencia titulada ["Una mirada actualizada al CES de IA y Big Data de cara a 2027"](resources/iabd/CES_IABD_2027.pdf) en el marco de la I Jornada de Buenas prácticas para el profesorado del CES de IABD"
 
 ### Curso 25/26
 
