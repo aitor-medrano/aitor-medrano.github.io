@@ -33,12 +33,13 @@ a:hover { color: var(--enlace); }
 a:focus-visible { outline: 4px solid var(--enlace); outline-offset: 3px; }
 
 /* ---------- Diagrama E/R ----------
-   Se dibuja sobre un lienzo de 1152 x 1040. --x, --y y --l van en esas unidades
+   Se dibuja sobre un lienzo de 1152 x 1050. --x, --y y --l van en esas unidades
    y --u las convierte a píxeles, así el diagrama encoge con la ventana.
-   En móvil hay otro lienzo, vertical, de 360 x 1408: ahí mandan --mx y --my. */
+   En móvil hay otro lienzo, vertical, de 360 x 1258: ahí mandan --mx y --my.
+   Los bloques comentados (idiomas, curso nuevo) traen sus líneas y el alto que añaden. */
 main { background: var(--fondo); padding: 64px clamp(16px, 5vw, 64px) 72px; }
 .marco { container-type: inline-size; max-width: 1152px; margin: 0 auto; }
-.er { --u: calc(100cqw / 1152); position: relative; height: calc(1040 * var(--u)); }
+.er { --u: calc(100cqw / 1152); position: relative; height: calc((1050 + var(--mas-curso, 0)) * var(--u)); }
 .er > * { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
 .docente, .atributo, .relacion, .entidad, .jerarquia { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin: 0; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
 .docente { --w: 624; --h: 180; background: var(--tinta); color: var(--fondo); font-size: calc(84 * var(--u)); font-weight: 700; line-height: .94; letter-spacing: -.02em; }
@@ -54,8 +55,8 @@ main { background: var(--fondo); padding: 64px clamp(16px, 5vw, 64px) 72px; }
 a.entidad b { text-decoration: underline; text-decoration-thickness: 2px; }
 .entidad small { font-size: calc(17 * var(--u)); font-weight: 400; line-height: 1.3; margin-top: .2em; }
 .alta { --w: 216; --h: 100; font-size: calc(23 * var(--u)); }
-.media { --w: 216; --h: 84; font-size: calc(25 * var(--u)); }
-.hija { --w: 256; --h: 84; font-size: calc(24 * var(--u)); }
+.media { --w: 240; --h: 84; font-size: calc(27 * var(--u)); }
+.hija { --w: 240; --h: 84; font-size: calc(22.5 * var(--u)); }
 a.entidad:hover, a.atributo:hover { background: var(--tinta); color: var(--fondo); }
 .jerarquia { --w: 150; --h: 80; background: var(--tinta); color: #fff; clip-path: polygon(0 0, 100% 0, 50% 100%); padding-bottom: calc(24 * var(--u)); font-size: calc(18 * var(--u)); font-weight: 600; }
 .v, .h { background: var(--tinta); }
@@ -102,8 +103,8 @@ td li:not(:last-child)::after { content: ', '; }
 @media (max-width: 999px) {
   main { padding: 24px 16px 36px; }
   .marco { max-width: 520px; }
-  .er { --u: calc(100cqw / 360); height: calc(1408 * var(--u)); }
-  .er > * { left: calc(var(--mx) * var(--u)); top: calc(var(--my) * var(--u)); }
+  .er { --u: calc(100cqw / 360); height: calc((1258 + var(--mas-idiomas, 0)) * var(--u)); }
+  .er > * { left: calc(var(--mx) * var(--u)); top: calc((var(--my) + var(--baja, 0)) * var(--u)); }
   .ancho { display: none; }
   .movil { display: block; }
   .v { width: 3px; margin-left: -1.5px; }
@@ -114,7 +115,7 @@ td li:not(:last-child)::after { content: ', '; }
   .er .compuesto { --w: 124; --h: 46; }
   .er .idioma { --w: 156; --h: 58; font-size: calc(15 * var(--u)); }
   .er .media { font-size: calc(20 * var(--u)); }
-  .er .clave { padding: 0; white-space: nowrap; --w: 180; --h: 46; font-size: calc(15.5 * var(--u)); }
+  .er .clave { padding: 0; white-space: nowrap; --w: 240; --h: 48; font-size: calc(17 * var(--u)); }
   .relacion { --w: 124; --h: 72; font-size: calc(16.5 * var(--u)); }
   .entidad { --w: 192; --h: 72; font-size: calc(20 * var(--u)); }
   .entidad small { font-size: calc(15 * var(--u)); margin-top: .1em; line-height: 1.2; }
@@ -160,129 +161,147 @@ td li:not(:last-child)::after { content: ', '; }
 <div class="marco">
 <div class="er">
 
-  <!-- Líneas del diagrama ancho -->
+  <!-- Docente y atributos -->
   <i class="v ancho" style="--x:344; --y:84; --l:66"></i>
   <i class="v ancho" style="--x:576; --y:84; --l:66"></i>
   <i class="v ancho" style="--x:808; --y:84; --l:66"></i>
-  <i class="h ancho" style="--x:206; --y:240; --l:60"></i>
-  <i class="h ancho" style="--x:886; --y:240; --l:60"></i>
-  <i class="v ancho" style="--x:108; --y:100; --l:82"></i>
-  <i class="v ancho" style="--x:1044; --y:100; --l:82"></i>
-  <i class="v ancho" style="--x:280; --y:330; --l:42"></i>
-  <i class="v ancho" style="--x:280; --y:488; --l:44"></i>
-  <i class="v ancho" style="--x:280; --y:614; --l:38"></i>
-  <i class="v ancho" style="--x:280; --y:724; --l:173.5"></i>
-  <i class="v ancho" style="--x:576; --y:330; --l:42"></i>
-  <i class="v ancho" style="--x:576; --y:488; --l:44"></i>
-  <i class="v ancho" style="--x:576; --y:614; --l:38"></i>
-  <i class="v ancho" style="--x:576; --y:724; --l:173.5"></i>
-  <i class="v ancho" style="--x:872; --y:330; --l:42"></i>
-  <i class="v ancho" style="--x:872; --y:488; --l:44"></i>
-  <i class="v ancho" style="--x:872; --y:614; --l:38"></i>
-  <i class="v ancho" style="--x:872; --y:724; --l:275.5"></i>
-  <i class="h ancho" style="--x:254; --y:794; --l:52"></i>
-  <i class="h ancho" style="--x:576; --y:794; --l:26"></i>
-  <i class="h ancho" style="--x:872; --y:794; --l:26"></i>
-  <i class="h ancho" style="--x:254; --y:896; --l:52"></i>
-  <i class="h ancho" style="--x:576; --y:896; --l:26"></i>
-  <i class="h ancho" style="--x:872; --y:896; --l:26"></i>
-  <i class="h ancho" style="--x:872; --y:998; --l:26"></i>
-  <i class="h ancho" style="--x:234; --y:314; --l:32"></i>
-  <i class="v ancho" style="--x:236; --y:312; --l:54"></i>
-  <i class="h ancho" style="--x:160; --y:364; --l:78"></i>
-  <i class="h ancho" style="--x:2; --y:364; --l:20"></i>
-  <i class="v ancho" style="--x:4; --y:362; --l:166"></i>
-  <i class="h ancho" style="--x:2; --y:447; --l:20"></i>
-  <i class="h ancho" style="--x:2; --y:526; --l:20"></i>
-
-  <!-- Líneas del diagrama de móvil -->
   <i class="v movil" style="--mx:84; --my:60; --l:26"></i>
   <i class="v movil" style="--mx:260; --my:60; --l:26"></i>
-  <i class="v movil" style="--mx:104; --my:170; --l:26"></i>
-  <i class="v movil" style="--mx:268; --my:170; --l:26"></i>
-  <i class="v movil" style="--mx:104; --my:238; --l:28"></i>
-  <i class="h movil" style="--mx:102.5; --my:252; --l:177"></i>
-  <i class="v movil" style="--mx:278; --my:252; --l:14"></i>
-  <i class="v movil" style="--mx:12; --my:170; --l:969.4"></i>
-  <i class="h movil" style="--mx:12; --my:374; --l:16"></i>
-  <i class="h movil" style="--mx:148; --my:374; --l:22"></i>
-  <i class="h movil" style="--mx:12; --my:462; --l:16"></i>
-  <i class="h movil" style="--mx:148; --my:462; --l:22"></i>
-  <i class="h movil" style="--mx:12; --my:550; --l:16"></i>
-  <i class="h movil" style="--mx:148; --my:550; --l:22"></i>
-  <i class="h movil" style="--mx:12; --my:884; --l:16"></i>
-  <i class="h movil" style="--mx:148; --my:884; --l:22"></i>
-  <i class="h movil" style="--mx:12; --my:1138; --l:16"></i>
-  <i class="h movil" style="--mx:148; --my:1138; --l:22"></i>
-  <i class="v movil" style="--mx:264; --my:584; --l:20"></i>
-  <i class="v movil" style="--mx:264; --my:642; --l:18.4"></i>
-  <i class="h movil" style="--mx:192.4; --my:660; --l:73.2"></i>
-  <i class="v movil" style="--mx:194; --my:660; --l:127.4"></i>
-  <i class="h movil" style="--mx:180; --my:706; --l:28"></i>
-  <i class="h movil" style="--mx:180; --my:786; --l:28"></i>
-  <i class="v movil" style="--mx:264; --my:918; --l:20"></i>
-  <i class="v movil" style="--mx:264; --my:976; --l:18.4"></i>
-  <i class="h movil" style="--mx:192.4; --my:994; --l:73.2"></i>
-  <i class="v movil" style="--mx:194; --my:994; --l:47.4"></i>
-  <i class="h movil" style="--mx:180; --my:1040; --l:28"></i>
-  <i class="v movil" style="--mx:264; --my:1172; --l:20"></i>
-  <i class="v movil" style="--mx:264; --my:1230; --l:18.4"></i>
-  <i class="h movil" style="--mx:192.4; --my:1248; --l:73.2"></i>
-  <i class="v movil" style="--mx:194; --my:1248; --l:127.4"></i>
-  <i class="h movil" style="--mx:180; --my:1294; --l:28"></i>
-  <i class="h movil" style="--mx:180; --my:1374; --l:15.5"></i>
-
-  <!-- Entidad principal y atributos -->
+  <i class="v movil l-clave" style="--mx:194; --my:170; --l:26"></i>
+  <!-- línea de la izquierda en móvil, de la que cuelgan las relaciones -->
+  <i class="v movil" style="--mx:12; --my:170; --l:819.4"></i>
   <h1 class="docente" style="--x:264; --y:150; --mx:0; --my:84">Aitor Medrano</h1>
   <div class="atributo" style="--x:240; --y:0; --mx:6; --my:0">Vive en Elche</div>
   <div class="atributo" style="--x:472; --y:0; --mx:172; --my:0">Ingeniero informático desde 2001</div>
-  <a class="atributo clave" style="--x:704; --y:0; --mx:178; --my:194" href="mailto:a.medrano@edu.gva.es"><span>a.medrano@<wbr>edu.gva.es</span></a>
-  <!-- Idiomas: atributo compuesto -->
-  <div class="atributo compuesto" style="--x:18; --y:336; --mx:42; --my:194">Idiomas</div>
-  <div class="atributo idioma" style="--x:18; --y:412; --mx:26; --my:262"><b>Inglés B2</b>cursando 2º de C1</div>
-  <div class="atributo idioma corto" style="--x:18; --y:498; --mx:200; --my:262"><b>Valenciano C2</b></div>
+  <a class="atributo clave" style="--x:704; --y:0; --mx:74; --my:194" href="mailto:a.medrano@edu.gva.es"><span>a.medrano@<wbr>edu.gva.es</span></a>
 
-  <!-- Centro y blog -->
-  <div class="relacion" style="--x:8; --y:180; --mx:26; --my:338">trabaja en</div>
-  <a class="entidad alta" style="--x:0; --y:0; --mx:168; --my:338" href="https://portal.edu.gva.es/03013224/"><b>IES Severo Ochoa</b></a>
-  <div class="relacion" style="--x:944; --y:180; --mx:26; --my:426">escribe</div>
-  <a class="entidad alta" style="--x:936; --y:0; --mx:168; --my:426" href="https://aitor-medrano.github.io/blog/"><b>Blog</b><small>una entrada al mes</small></a>
+  <!-- IDIOMAS (oculto). Para mostrarlo, borra esta línea y la de "FIN IDIOMAS"
+  <style>
+    .er { --mas-idiomas: 70; }
+    .idioma ~ :not(.idioma) { --baja: 70; }
+    .clave { --mx: 178 !important; } .l-clave { --mx: 268 !important; }
+    @media (max-width: 999px) { .er .clave { --w: 180; --h: 46; font-size: calc(15.5 * var(--u)); } }
+  </style>
+  <i class="h ancho" style="--x:234; --y:314; --l:32"></i>
+  <i class="v ancho" style="--x:236; --y:312; --l:54"></i>
+  <i class="h ancho" style="--x:144; --y:364; --l:94"></i>
+  <i class="h ancho" style="--x:-14; --y:364; --l:18"></i>
+  <i class="v ancho" style="--x:-12; --y:362; --l:166"></i>
+  <i class="h ancho" style="--x:-14; --y:447; --l:18"></i>
+  <i class="h ancho" style="--x:-14; --y:526; --l:18"></i>
+  <i class="v movil" style="--mx:12; --my:987; --l:72.4"></i>
+  <i class="v movil" style="--mx:104; --my:170; --l:26"></i>
+  <i class="v movil" style="--mx:104; --my:238; --l:28"></i>
+  <i class="h movil" style="--mx:102.5; --my:252; --l:177"></i>
+  <i class="v movil" style="--mx:278; --my:252; --l:14"></i>
+  <div class="atributo compuesto" style="--x:2; --y:336; --mx:42; --my:194">Idiomas</div>
+  <div class="atributo idioma" style="--x:2; --y:412; --mx:26; --my:262"><b>Inglés B2</b>cursando 2º de C1</div>
+  <div class="atributo idioma corto" style="--x:2; --y:498; --mx:200; --my:262"><b>Valenciano C2</b></div>
+  FIN IDIOMAS -->
+
+  <!-- Centro -->
+  <i class="v ancho" style="--x:108; --y:100; --l:82"></i>
+  <i class="h ancho" style="--x:206; --y:240; --l:60"></i>
+  <i class="h movil" style="--mx:12; --my:304; --l:16"></i>
+  <i class="h movil" style="--mx:148; --my:304; --l:22"></i>
+  <div class="relacion" style="--x:8; --y:180; --mx:26; --my:268">trabaja en</div>
+  <a class="entidad alta" style="--x:0; --y:0; --mx:168; --my:268" href="https://portal.edu.gva.es/03013224/"><b>IES Severo Ochoa</b></a>
+  <span class="n" aria-hidden="true" style="--x:238; --y:212; --mx:17; --my:281">N</span>
+  <span class="n" aria-hidden="true" style="--x:122; --y:136; --mx:152; --my:281">1</span>
+
+  <!-- Blog -->
+  <i class="v ancho" style="--x:1044; --y:100; --l:82"></i>
+  <i class="h ancho" style="--x:886; --y:240; --l:60"></i>
+  <i class="h movil" style="--mx:12; --my:392; --l:16"></i>
+  <i class="h movil" style="--mx:148; --my:392; --l:22"></i>
+  <div class="relacion" style="--x:944; --y:180; --mx:26; --my:356">escribe</div>
+  <a class="entidad alta" style="--x:936; --y:0; --mx:168; --my:356" href="https://aitor-medrano.github.io/blog/"><b>Blog</b><small>una entrada al mes</small></a>
+  <span class="n" aria-hidden="true" style="--x:900; --y:212; --mx:17; --my:369">1</span>
+  <span class="n" aria-hidden="true" style="--x:1058; --y:136; --mx:152; --my:369">1</span>
 
   <!-- Módulos -->
-  <div class="relacion" style="--x:180; --y:370; --mx:26; --my:514">imparte</div>
-  <div class="entidad media" style="--x:172; --y:530; --mx:168; --my:514"><b>Módulo</b></div>
-  <div class="jerarquia" style="--x:205; --y:650; --mx:220; --my:602">es un</div>
-  <a class="entidad hija" style="--x:0; --y:752; --mx:28; --my:672" href="https://aitor-medrano.github.io/iabd/"><b>IA y Big Data</b><small><span class="ancho">curso de </span>especialización</small></a>
-  <a class="entidad hija" style="--x:304; --y:752; --mx:206; --my:672" href="https://aitor-medrano.github.io/bd/"><b>Bases de Datos</b><small>1º de DAM</small></a>
-  <a class="entidad hija" style="--x:0; --y:854; --mx:28; --my:752" href="https://aitor-medrano.github.io/dwes2122/"><b>Entorno servidor</b><small>2º de DAW</small></a>
-  <a class="entidad hija" style="--x:304; --y:854; --mx:206; --my:752" href="https://expertojavaua.github.io/"><b>Java y JavaScript</b><small>experto universitario</small></a>
+  <i class="v ancho" style="--x:280; --y:330; --l:42"></i>
+  <i class="v ancho" style="--x:280; --y:488; --l:44"></i>
+  <i class="v ancho" style="--x:280; --y:614; --l:38"></i>
+  <i class="v ancho" style="--x:280; --y:724; --l:18"></i>
+  <i class="h ancho" style="--x:138; --y:740; --l:144"></i>
+  <i class="v ancho" style="--x:140; --y:738; --l:170"></i>
+  <i class="h ancho" style="--x:138; --y:804; --l:24"></i>
+  <i class="h ancho" style="--x:138; --y:906; --l:24"></i>
+  <i class="h movil" style="--mx:12; --my:480; --l:16"></i>
+  <i class="h movil" style="--mx:148; --my:480; --l:22"></i>
+  <i class="v movil" style="--mx:264; --my:514; --l:20"></i>
+  <i class="v movil" style="--mx:264; --my:572; --l:18.4"></i>
+  <i class="h movil" style="--mx:192.4; --my:590; --l:73.2"></i>
+  <i class="v movil" style="--mx:194; --my:590; --l:47.4"></i>
+  <i class="h movil" style="--mx:180; --my:636; --l:28"></i>
+  <div class="relacion" style="--x:180; --y:370; --mx:26; --my:444">imparte</div>
+  <div class="entidad media" style="--x:160; --y:530; --mx:168; --my:444"><b>Módulo</b></div>
+  <div class="jerarquia" style="--x:205; --y:650; --mx:220; --my:532">es un</div>
+  <a class="entidad hija" style="--x:160; --y:762; --mx:28; --my:602" href="https://aitor-medrano.github.io/iabd/"><b>IA y Big Data</b><small><span class="ancho">curso de </span>especialización</small></a>
+  <a class="entidad hija" style="--x:160; --y:864; --mx:206; --my:602" href="https://aitor-medrano.github.io/bd/"><b>Bases de Datos</b><small>1º de DAM</small></a>
+  <span class="n" aria-hidden="true" style="--x:294; --y:340; --mx:17; --my:457">N</span>
+  <span class="n" aria-hidden="true" style="--x:294; --y:500; --mx:152; --my:457">M</span>
 
   <!-- Proyectos -->
-  <div class="relacion" style="--x:476; --y:370; --mx:26; --my:848">impulsa</div>
-  <div class="entidad media" style="--x:468; --y:530; --mx:168; --my:848"><b>Proyecto</b></div>
-  <div class="jerarquia" style="--x:501; --y:650; --mx:220; --my:936">es un</div>
-  <a class="entidad hija" style="--x:600; --y:752; --mx:28; --my:1006" href="https://piafplara.es/"><b>Lara</b><small>innovación <span class="ancho">aplicada </span>en FP</small></a>
-  <a class="entidad hija" style="--x:600; --y:854; --mx:206; --my:1006" href="https://otitia.es/"><b>OT·IT·IA</b><small>proyectos de IoT en FP</small></a>
+  <i class="v ancho" style="--x:576; --y:330; --l:42"></i>
+  <i class="v ancho" style="--x:576; --y:488; --l:44"></i>
+  <i class="v ancho" style="--x:576; --y:614; --l:38"></i>
+  <i class="v ancho" style="--x:576; --y:724; --l:18"></i>
+  <i class="h ancho" style="--x:434; --y:740; --l:144"></i>
+  <i class="v ancho" style="--x:436; --y:738; --l:170"></i>
+  <i class="h ancho" style="--x:434; --y:804; --l:24"></i>
+  <i class="h ancho" style="--x:434; --y:906; --l:24"></i>
+  <i class="h movil" style="--mx:12; --my:734; --l:16"></i>
+  <i class="h movil" style="--mx:148; --my:734; --l:22"></i>
+  <i class="v movil" style="--mx:264; --my:768; --l:20"></i>
+  <i class="v movil" style="--mx:264; --my:826; --l:18.4"></i>
+  <i class="h movil" style="--mx:192.4; --my:844; --l:73.2"></i>
+  <i class="v movil" style="--mx:194; --my:844; --l:47.4"></i>
+  <i class="h movil" style="--mx:180; --my:890; --l:28"></i>
+  <div class="relacion" style="--x:476; --y:370; --mx:26; --my:698">impulsa</div>
+  <div class="entidad media" style="--x:456; --y:530; --mx:168; --my:698"><b>Proyecto</b></div>
+  <div class="jerarquia" style="--x:501; --y:650; --mx:220; --my:786">es un</div>
+  <a class="entidad hija" style="--x:456; --y:762; --mx:28; --my:856" href="https://piafplara.es/"><b>Lara</b><small>innovación <span class="ancho">aplicada </span>en FP</small></a>
+  <a class="entidad hija" style="--x:456; --y:864; --mx:206; --my:856" href="https://otitia.es/"><b>OT·IT·IA</b><small>proyectos de IoT en FP</small></a>
+  <span class="n" aria-hidden="true" style="--x:590; --y:340; --mx:17; --my:711">N</span>
+  <span class="n" aria-hidden="true" style="--x:590; --y:500; --mx:152; --my:711">M</span>
 
-  <!-- Formación extra. Para enlazar una caja, cambia su <div> por <a href="..."> -->
-  <div class="relacion" style="--x:772; --y:370; --mx:26; --my:1102">ofrece</div>
-  <div class="entidad media" style="--x:764; --y:530; --mx:168; --my:1102"><b>Formación extra</b></div>
-  <div class="jerarquia" style="--x:797; --y:650; --mx:220; --my:1190">es un</div>
-  <div class="entidad hija" style="--x:896; --y:752; --mx:28; --my:1260"><b>Evaluación con Aules</b><small><span class="ancho">seminario </span>para profesorado</small></div>
-  <div class="entidad hija" style="--x:896; --y:854; --mx:206; --my:1260"><b>Office 365</b><small><span class="ancho">seminario </span>para profesorado</small></div>
-  <div class="entidad hija" style="--x:896; --y:956; --mx:28; --my:1340"><b>Big Data Aplicado</b><small><span class="ancho">curso </span>para profesorado</small></div>
+  <!-- Formación extra -->
+  <i class="v ancho" style="--x:872; --y:330; --l:42"></i>
+  <i class="v ancho" style="--x:872; --y:488; --l:44"></i>
+  <i class="v ancho" style="--x:872; --y:614; --l:38"></i>
+  <i class="v ancho" style="--x:872; --y:724; --l:18"></i>
+  <i class="h ancho" style="--x:730; --y:740; --l:144"></i>
+  <i class="v ancho" style="--x:732; --y:738; --l:272"></i>
+  <i class="h ancho" style="--x:730; --y:804; --l:24"></i>
+  <i class="h ancho" style="--x:730; --y:906; --l:24"></i>
+  <i class="h ancho" style="--x:730; --y:1008; --l:24"></i>
+  <i class="h movil" style="--mx:12; --my:988; --l:16"></i>
+  <i class="h movil" style="--mx:148; --my:988; --l:22"></i>
+  <i class="v movil" style="--mx:264; --my:1022; --l:20"></i>
+  <i class="v movil" style="--mx:264; --my:1080; --l:18.4"></i>
+  <i class="h movil" style="--mx:192.4; --my:1098; --l:73.2"></i>
+  <i class="v movil" style="--mx:194; --my:1098; --l:127.4"></i>
+  <i class="h movil" style="--mx:180; --my:1144; --l:28"></i>
+  <i class="h movil" style="--mx:180; --my:1224; --l:15.5"></i>
+  <div class="relacion" style="--x:772; --y:370; --mx:26; --my:952">ofrece</div>
+  <div class="entidad media" style="--x:752; --y:530; --mx:168; --my:952"><b>Formación extra</b></div>
+  <div class="jerarquia" style="--x:797; --y:650; --mx:220; --my:1040">es un</div>
+  <div class="entidad hija" style="--x:752; --y:762; --mx:28; --my:1110"><b>Evaluación con Aules</b><small><span class="ancho">seminario </span>para profesorado</small></div>
+  <div class="entidad hija" style="--x:752; --y:864; --mx:206; --my:1110"><b>Office 365</b><small><span class="ancho">seminario </span>para profesorado</small></div>
+  <div class="entidad hija" style="--x:752; --y:966; --mx:28; --my:1190"><b>Big Data Aplicado</b><small><span class="ancho">curso </span>para profesorado</small></div>
+  <span class="n" aria-hidden="true" style="--x:886; --y:340; --mx:17; --my:965">N</span>
+  <span class="n" aria-hidden="true" style="--x:886; --y:500; --mx:152; --my:965">M</span>
 
-  <!-- Cardinalidades -->
-  <span class="n" aria-hidden="true" style="--x:238; --y:212; --mx:17; --my:351">N</span>
-  <span class="n" aria-hidden="true" style="--x:122; --y:136; --mx:152; --my:351">1</span>
-  <span class="n" aria-hidden="true" style="--x:900; --y:212; --mx:17; --my:439">1</span>
-  <span class="n" aria-hidden="true" style="--x:1058; --y:136; --mx:152; --my:439">1</span>
-  <span class="n" aria-hidden="true" style="--x:590; --y:340; --mx:17; --my:861">N</span>
-  <span class="n" aria-hidden="true" style="--x:590; --y:500; --mx:152; --my:861">M</span>
-  <span class="n" aria-hidden="true" style="--x:886; --y:340; --mx:17; --my:1115">N</span>
-  <span class="n" aria-hidden="true" style="--x:886; --y:500; --mx:152; --my:1115">M</span>
-  <span class="n" aria-hidden="true" style="--x:294; --y:340; --mx:17; --my:527">N</span>
-  <span class="n" aria-hidden="true" style="--x:294; --y:500; --mx:152; --my:527">M</span>
+  <!-- CURSO NUEVO (oculto). Para mostrarlo, cambia el nombre y borra esta línea y la de "FIN CURSO NUEVO".
+       Si tiene web, cambia la etiqueta div por a href="https://..."
+  <style>.er { --mas-curso: 102; }</style>
+  <i class="v ancho" style="--x:732; --y:1006; --l:106"></i>
+  <i class="h ancho" style="--x:730; --y:1110; --l:24"></i>
+  <i class="h movil" style="--mx:194; --my:1224; --l:14"></i>
+  <div class="entidad hija" style="--x:752; --y:1068; --mx:206; --my:1190"><b>Nombre del curso</b><small><span class="ancho">curso </span>para profesorado</small></div>
+  FIN CURSO NUEVO -->
 </div>
 </div>
 </main>
@@ -388,7 +407,7 @@ td li:not(:last-child)::after { content: ', '; }
 
 <footer class="pie">
 <div>
-<span>Última modificación: <time id="fecha" datetime="2026-12-31">31 de diciembre de 2026</time></span>
+<span>Última modificación: <time id="fecha" datetime="2027-01-01">1 de enero de 2027</time></span>
 <span>También en X como <a href="https://twitter.com/aitormedrano">@aitormedrano</a></span>
 </div>
 </footer>
